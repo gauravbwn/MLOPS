@@ -4,16 +4,36 @@
 # or if an uninitialized variable is used.
 set -euo pipefail
 
+set -euo pipefail
+
+CONFIG_FILE="gcp_config_backup.yaml"
+
+# --- Step 1: Validate Configuration File ---
+if [ ! -f "${CONFIG_FILE}" ]; then
+    echo "❌ Error: Configuration file '${CONFIG_FILE}' not found in the current directory." >&2
+    exit 1
+fi
+
+echo "Reading parameters from ${CONFIG_FILE}..."
+
+# --- Step 2: Extract Parameters via sed ---
+# This parses the YAML lines matching 'project:', 'zone:', or 'region:' and strips whitespace/quotes
+PROJECT_ID=$(sed -n 's/^project:[[:space:]]*['"'"'"]*\(.*[^'"'"'"]\).*/\1/p' "${CONFIG_FILE}" | tr -d '\r')
+ZONE=$(sed -n 's/^zone:[[:space:]]*['"'"'"]*\(.*[^'"'"'"]\).*/\1/p' "${CONFIG_FILE}" | tr -d '\r')
+REGION=$(sed -n 's/^region:[[:space:]]*['"'"'"]*\(.*[^'"'"'"]\).*/\1/p' "${CONFIG_FILE}" | tr -d '\r')
+
+# Fallbacks in case zone or region aren't explicitly defined in the backup root
+PROJECT_ID="${PROJECT_ID:-$(gcloud config get-value project 2>/dev/null)}"
+ZONE="${ZONE:-us-central1-a}"
+REGION="${REGION:-us-central1}"
+
 # --- Configuration ---
 INSTANCE_NAME="workbench-dev-instance"
 ZONE="us-central1-a"
-MACHINE_TYPE="n1-standard-2"
-BOOT_DISK_SIZE="100GB"
-DATA_DISK_SIZE="50GB"
+MACHINE_TYPE="e2-standard-2"
+BOOT_DISK_SIZE=150
+DATA_DISK_SIZE=50
 IDLE_TIMEOUT_SECS="600" # 10 minutes auto-shutdown
-
-# 1. Fetch active Project ID dynamically from gcloud configuration
-PROJECT_ID=$(gcloud config get-value project 2>/dev/null)
 
 if [ -z "${PROJECT_ID}" ]; then
     echo "❌ Error: No active Google Cloud project set. Run 'gcloud config set project YOUR_PROJECT_ID' first." >&2
@@ -28,10 +48,15 @@ BUCKET_URI="gs://${BUCKET_NAME}"
 
 echo "========================================="
 echo "Target Project: ${PROJECT_ID}"
+echo "Target Zone:    ${ZONE}"
+echo "Target Region:  ${REGION}"
 echo "Bucket URI:     ${BUCKET_URI}"
+echo "Machine Type:   ${MACHINE_TYPE}"
+echo "Boot Disk Size: ${BOOT_DISK_SIZE}"
+echo "Data Disk Size: ${DATA_DISK_SIZE}"
 echo "========================================="
 
-# --- Step 1: Create Cloud Object Storage (GCS Bucket) ---
+# --- Step 3: Create Cloud Object Storage (GCS Bucket) ---
 echo "Checking if storage bucket '${BUCKET_URI}' already exists..."
 if gcloud storage buckets describe "${BUCKET_URI}" &>/dev/null; then
     echo "▶ Bucket '${BUCKET_URI}' already exists. Skipping creation."
@@ -46,7 +71,7 @@ fi
 
 echo "-----------------------------------------"
 
-# --- Step 2: Create Vertex AI Workbench Instance ---
+# --- Step 4: Create Vertex AI Workbench Instance ---
 echo "Checking if Workbench instance '${INSTANCE_NAME}' already exists..."
 IF_EXISTS=$(gcloud workbench instances list \
     --location="${ZONE}" \

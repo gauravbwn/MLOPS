@@ -1,0 +1,354 @@
+accessibility:
+  screen_reader: null
+ai:
+  region: null
+ai_platform:
+  region: null
+api_endpoint_overrides:
+  accessapproval: null
+  accesscontextmanager: null
+  ai: null
+  aiplatform: null
+  anthosevents: null
+  anthospolicycontrollerstatus_pa: null
+  apigateway: null
+  apigee: null
+  appengine: null
+  apphub: null
+  appoptimize: null
+  artifactregistry: null
+  assuredworkloads: null
+  auditmanager: null
+  baremetalsolution: null
+  bigtableadmin: null
+  certificatemanager: null
+  cloudapiregistry: null
+  cloudasset: null
+  cloudbilling: null
+  cloudbuild: null
+  cloudcommerceconsumerprocurement: null
+  clouddebugger: null
+  clouddeploy: null
+  clouderrorreporting: null
+  cloudfunctions: null
+  cloudidentity: null
+  cloudkms: null
+  cloudlocationfinder: null
+  cloudresourcemanager: null
+  cloudscheduler: null
+  cloudsecuritycompliance: null
+  cloudtasks: null
+  cloudtrace: null
+  composer: null
+  compute: null
+  config: null
+  container: null
+  datacatalog: null
+  dataflow: null
+  datafusion: null
+  datamigration: null
+  datapipelines: null
+  dataplex: null
+  dataproc: null
+  datastore: null
+  datastream: null
+  deploymentmanager: null
+  developerconnect: null
+  dns: null
+  domains: null
+  edgecontainer: null
+  eventarc: null
+  eventarcpublishing: null
+  faultinjectiontesting: null
+  faulttesting: null
+  file: null
+  firebasedataconnect: null
+  firestore: null
+  genomics: null
+  gkemulticloud: null
+  healthcare: null
+  hypercomputecluster: null
+  iam: null
+  iamconnectors: null
+  iamcredentials: null
+  iap: null
+  ids: null
+  krmapihosting: null
+  language: null
+  logging: null
+  looker: null
+  managedidentities: null
+  marketplacesolutions: null
+  mediaasset: null
+  memcache: null
+  metastore: null
+  monitoring: null
+  netapp: null
+  networkconnectivity: null
+  networkmanagement: null
+  networksecurity: null
+  networkservices: null
+  notebooks: null
+  observability: null
+  orgpolicy: null
+  policyanalyzer: null
+  privateca: null
+  privilegedaccessmanager: null
+  publicca: null
+  pubsub: null
+  recaptchaenterprise: null
+  recommender: null
+  redis: null
+  run: null
+  runtimeconfig: null
+  sddc: null
+  secretmanager: null
+  securitycenter: null
+  servicedirectory: null
+  servicehealth: null
+  servicemanagement: null
+  sourcerepo: null
+  spanner: null
+  speech: null
+  sql: null
+  storage: null
+  testing: null
+  transfer: null
+  transferappliance: null
+  vectorsearch: null
+  vision: null
+  vmmigration: null
+  vmwareengine: null
+  workflowexecutions: null
+  workflows: null
+  workstations: null
+app:
+  cloud_build_timeout: null
+  promote_by_default: null
+  stop_previous_version: null
+  use_runtime_builders: null
+artifacts:
+  location: null
+  repository: null
+auth:
+  access_token_file: null
+  disable_credentials: null
+  impersonate_service_account: null
+  login_config_file: null
+  service_account_disable_id_token_refresh: null
+  service_account_use_self_signed_jwt: null
+  token_host: null
+batch:
+  location: null
+billing:
+  quota_project: null
+builds:
+  kaniko_cache_ttl: null
+  region: null
+  timeout: null
+  use_kaniko: null
+colab:
+  region: null
+component_manager:
+  additional_repositories: null
+  disable_update_check: null
+composer:
+  location: null
+compute:
+  image_family_scope: null
+  region: us-central1
+  use_new_list_usable_subnets_api: null
+  zone: us-central1-a
+container:
+  build_timeout: null
+  cluster: null
+  use_application_default_credentials: null
+  use_client_certificate: null
+container_attached:
+  location: null
+container_aws:
+  location: null
+container_azure:
+  location: null
+container_bare_metal:
+  location: null
+container_vmware:
+  location: null
+context_aware:
+  use_client_certificate: null
+core:
+  account: g.vermag@gmail.com
+  console_log_format: null
+  custom_ca_certs_file: null
+  default_format: null
+  default_regional_backend_service: null
+  disable_color: null
+  disable_file_logging: null
+  disable_prompts: null
+  disable_usage_reporting: 'True'
+  format: null
+  log_http: null
+  max_log_days: null
+  parse_error_details: null
+  pass_credentials_to_gsutil: null
+  project: jive-493309
+  show_structured_logs: null
+  trace_token: null
+  universe_domain: null
+  user_output_enabled: null
+  verbosity: null
+dataflow:
+  disable_public_ips: null
+  enable_streaming_engine: null
+  print_only: null
+datafusion:
+  location: null
+datapipelines:
+  disable_public_ips: null
+  enable_streaming_engine: null
+dataplex:
+  asset: null
+  lake: null
+  location: null
+  zone: null
+dataproc:
+  location: null
+  region: null
+deploy:
+  delivery_pipeline: null
+  region: null
+deployment_manager:
+  glob_imports: null
+eventarc:
+  location: null
+filestore:
+  location: null
+  region: null
+  zone: null
+functions:
+  gen2: null
+  region: null
+gcloudignore:
+  enabled: null
+gkebackup:
+  backup: null
+  backup_plan: null
+  location: null
+  restore: null
+  restore_plan: null
+healthcare:
+  dataset: null
+  location: null
+interactive:
+  bottom_bindings_line: null
+  bottom_status_line: null
+  completion_menu_lines: null
+  context: null
+  fixed_prompt_position: null
+  help_lines: null
+  hidden: null
+  justify_bottom_lines: null
+  manpage_generator: null
+  multi_column_completion_menu: null
+  prompt: null
+  show_help: null
+  suggest: null
+looker:
+  region: null
+lustre:
+  location: null
+media_asset:
+  location: null
+memcache:
+  region: null
+metastore:
+  location: null
+  tier: null
+ml_engine:
+  local_python: null
+  polling_interval: null
+mps:
+  product: null
+netapp:
+  location: null
+notebooks:
+  location: null
+privateca:
+  location: null
+proxy:
+  address: null
+  password: null
+  port: null
+  rdns: null
+  type: null
+  username: null
+redis:
+  region: null
+regional:
+  endpoint_mode: null
+run:
+  cluster: null
+  cluster_location: null
+  platform: null
+  region: null
+runapps:
+  deployment_service_account: null
+scc:
+  organization: null
+  parent: null
+secrets:
+  locations: null
+  replication-policy: null
+servicehealth:
+  location: null
+spanner:
+  instance: null
+ssh:
+  putty_force_connect: null
+  verify_internal_ip: null
+storage:
+  additional_headers: null
+  base_retry_delay: null
+  check_hashes: null
+  check_mv_early_deletion_fee: null
+  convert_incompatible_windows_path_characters: null
+  copy_chunk_size: null
+  download_chunk_size: null
+  exponential_sleep_multiplier: null
+  key_store_path: null
+  max_retries: null
+  max_retry_delay: null
+  multipart_chunksize: null
+  multipart_threshold: null
+  parallel_composite_upload_compatibility_check: null
+  parallel_composite_upload_component_prefix: null
+  parallel_composite_upload_component_size: null
+  parallel_composite_upload_enabled: null
+  parallel_composite_upload_threshold: null
+  process_count: null
+  resumable_threshold: null
+  rsync_files_directory: null
+  rsync_list_chunk_size: null
+  s3_endpoint_url: null
+  sliced_object_download_component_size: null
+  sliced_object_download_max_components: null
+  sliced_object_download_threshold: null
+  suggest_transfer: null
+  thread_count: null
+  tracker_files_directory: null
+  upload_chunk_size: null
+  use_gcloud_crc32c: null
+  use_gsutil: null
+  use_gsutil_rsync_delete_unmatched_destination_objects_behavior: null
+  use_magicfile: null
+  use_threading_local: null
+survey:
+  disable_prompts: null
+vector_search:
+  location: null
+vmware:
+  region: null
+workstations:
+  cluster: null
+  config: null
+  region: null
