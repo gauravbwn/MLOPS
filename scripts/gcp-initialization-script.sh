@@ -28,7 +28,7 @@ ZONE="${ZONE:-us-central1-a}"
 REGION="${REGION:-us-central1}"
 
 # --- Configuration ---
-INSTANCE_NAME="workbench-dev-instance"
+INSTANCE_NAME="wb-dev"
 ZONE="us-central1-a"
 MACHINE_TYPE="e2-standard-2"
 BOOT_DISK_SIZE=150
@@ -42,7 +42,7 @@ fi
 echo "Checking if Workbench instance '${INSTANCE_NAME}' already exists..."
 
 # Define Resource Names
-INSTANCE_NAME="workbench-dev-instance"
+INSTANCE_NAME="wb-dev"
 BUCKET_NAME="mlops-course-${PROJECT_ID}-v1"
 BUCKET_URI="gs://${BUCKET_NAME}"
 

@@ -81,7 +81,7 @@ else
     echo "Checking for Storage Bucket '${BUCKET_URI}'..."
     if gcloud storage buckets describe "${BUCKET_URI}" &>/dev/null; then
         echo "▶ Found bucket. Deleting '${BUCKET_URI}' and all its contents..."
-        gcloud storage buckets delete "${BUCKET_URI}" --quiet
+        gcloud storage rm --recursive "${BUCKET_URI}" --quiet
         echo "✔ Storage bucket successfully deleted."
     else
         echo "▶ Bucket '${BUCKET_URI}' not found or already deleted. Skipping."
